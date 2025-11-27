@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <title>Adding Lights and Shadows in A-Frame</title>
+</head>
+
+<body>
+<a-scene shadow="type: pcfsoft">
+
+    <!-- Asset Management System -->
+    <a-assets>
+        <img id="floor" src="assets/floor-1024.jpg">
+        <img id="firefox" src="assets/firefox-quantum-1024.png">
+        <a-asset-item id="room" src="assets/room.gltf"></a-asset-item>
+    </a-assets>
+
+    <!-- Sky -->
+    <a-sky color="#FFFFFF"></a-sky>
+
+    <!-- Infinite Ground -->
+    <a-plane src="#floor"
+             rotation="-90 0 0"
+             width="1000" height="1000"
+             repeat="300 300"
+             shadow="receive: true">
+    </a-plane>
+
+    <!-- CAMERA (correct position for lecture output) -->
+    <a-entity position="0 2 8">
+        <a-camera></a-camera>
+    </a-entity>
+
+    <!-- BLUE ROOM (slide model) -->
+    <a-entity gltf-model="#room"
+              position="0 0 0"
+              scale="1 1 1"
+              shadow="cast: true; receive: true">
+    </a-entity>
+
+    <!-- Firefox Logo -->
+    <a-image src="#firefox"
+             position="0 2.5 -2.4"
+             scale="1.5 1.5 1"
+             shadow="cast: false; receive: false">
+    </a-image>
+
+    <!-- Light Grey Ceiling Panel -->
+    <a-box color="#E0E0E0"
+           position="0 4 0"
+           scale="6 0.1 2"
+           shadow="receive: true">
+    </a-box>
+
+    <!-- AMBIENT LIGHT (soft base light) -->
+    <a-entity light="type: ambient; intensity: 0.2"></a-entity>
+
+    <!-- POINT LIGHT (bulb) -->
+    <a-entity id="light-bulb"
+              position="0 2 1.5"
+              light="type: point;
+                     intensity: 0.8;
+                     distance: 10;
+                     castShadow: true"
+              animation="property: light.intensity;
+                         from: 0.8; to: 0;
+                         dir: alternate;
+                         loop: true;
+                         dur: 5000;
+                         easing: easeInOutCubic">
+    </a-entity>
+
+    <!-- Yellow Box -->
+    <a-box color="#FFEB3B"
+           scale="0.5 0.5 0.5"
+           position="-1 1 0"
+           shadow="cast: true; receive: false">
+        <a-animation attribute="rotation"
+                     to="0 360 0"
+                     repeat="indefinite"
+                     dur="5000"
+                     easing="linear">
+        </a-animation>
+    </a-box>
+
+    <!-- Orange Box -->
+    <a-box id="orange-box"
+           color="#FF5722"
+           scale="0.5 0.5 0.5"
+           position="1 1 0"
+           shadow="cast: true; receive: false">
+        <a-animation attribute="rotation"
+                     to="0 360 0"
+                     repeat="indefinite"
+                     dur="5000"
+                     easing="linear">
+        </a-animation>
+    </a-box>
+
+</a-scene>
+</body>
+</html>
